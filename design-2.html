@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pdf-page">
+    <header>
+        <h1><a href="index.html">Sara Nicole Shelton</a></h1>
+    </header>
+    <main class="pdf-layout">
+        <div class="pdf-menu">
+            <details>
+                <summary>
+                    <h2>Writing</h2>
+                </summary>
+                <ol>
+                    <li><a href="writing-1.html">Brexit and the Border</a></li>
+                    <li><a href="writing-2.html">Shell Disk with Resurrection of Christ</a></li>
+                    <li><a href="writing-3.html">Sports Betting and Personal Effects</a></li>
+                    <li><a href="writing-4.html">Meta Quits Fact-Checking</a></li>
+                    <li><a href="writing-5.html">UNESCO and Urban Memory</a></li>
+                    <li><a href="writing-6.html">Writing 6</a></li>
+                    <li><a href="writing-7.html">Writing 7</a></li>
+                </ol>
+            </details>
+            <details>
+                <summary>
+                    <h2>Design</h2>
+                </summary>
+                <ol>
+                    <li><a href="design-1.html">Sculpture Portfolio</a></li>
+                    <li><a href="design-2.html">Jewelry Design &amp; Metalsmithing</a></li>
+                    <li><a href="design-3.html">Duis aute irure dolor in reprehenderit in voluptate velit.</a></li>
+                </ol>
+            </details>
+            <details>
+                <summary>
+                    <h2>Photography</h2>
+                </summary>
+                <ol>
+                    <li><a href="photo-1.html">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</a></li>
+                    <li><a href="photo-2.html">Duis aute irure dolor in reprehenderit in voluptate velit.</a></li>
+                    <li><a href="photo-3.html">Excepteur sint occaecat cupidatat non proident.</a></li>
+                </ol>
+            </details>
+            <details>
+                <summary>
+                    <h2>Editorial</h2>
+                </summary>
+                <ol>
+                    <li><a href="editorial-1.html">Ephemera Spring 2026</a></li>
+                    <li><a href="editorial-2.html">Excepteur sint occaecat cupidatat non proident.</a></li>
+                    <li><a href="editorial-3.html">Sunt in culpa qui officia deserunt mollit anim id est laborum.</a></li>
+                </ol>
+            </details>
+            <details>
+                <summary>
+                    <h2>Museum work</h2>
+                </summary>
+                <ol>
+                    <li><a href="museum-1.html">Space for Dialogue Brochure</a></li>
+                    <li><a href="museum-2.html">Space for Dialogue Live Talk</a></li>
+                    <li><a href="writing-5.html">Integer in dui mauris, eget vulputate nisl egestas.</a></li>
+                </ol>
+            </details>
+        </div>
+        <div class="image-slideshow" aria-label="Design 2 image slideshow">
+            <div class="slide active">
+                <img src="images/design2-1.jpeg" alt="Design 2, image 1">
+            </div>
+            <div class="slide">
+                <img src="images/design2-2.jpeg" alt="Design 2, image 2">
+            </div>
+            <div class="slide">
+                <img src="images/design2-3.jpeg" alt="Design 2, image 3">
+            </div>
+
+            <button class="slide-button previous" type="button" aria-label="Previous image">&#10094;</button>
+            <button class="slide-button next" type="button" aria-label="Next image">&#10095;</button>
+
+            <div class="slide-dots" aria-label="Choose an image">
+                <button class="dot active" type="button" aria-label="Show image 1"></button>
+                <button class="dot" type="button" aria-label="Show image 2"></button>
+                <button class="dot" type="button" aria-label="Show image 3"></button>
+            </div>
+        </div>
+
+        <script>
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                currentSlide = (index + slides.length) % slides.length;
+                slides.forEach((slide, slideIndex) => {
+                    slide.classList.toggle('active', slideIndex === currentSlide);
+                });
+                dots.forEach((dot, dotIndex) => {
+                    dot.classList.toggle('active', dotIndex === currentSlide);
+                });
+            }
+
+            document.querySelector('.slide-button.previous').addEventListener('click', () => showSlide(currentSlide - 1));
+            document.querySelector('.slide-button.next').addEventListener('click', () => showSlide(currentSlide + 1));
+            dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+        </script>
+        <script src="script.js"></script>
+    </main>
+    <footer>
+        <a href="mailto:saranic314@gmail.com">saranic314@gmail.com</a>
+    </footer>
+</body>
+
+</html>
